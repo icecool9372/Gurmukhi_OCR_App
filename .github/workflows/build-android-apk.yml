@@ -1,5 +1,3 @@
-
-
 name: Build Gurmukhi OCR Android APK
 
 on:
@@ -33,6 +31,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: "3.38.5"
           channel: stable
           cache: true
 
@@ -41,6 +40,7 @@ jobs:
           flutter --version
           dart --version
           java -version
+          cd android && ./gradlew --version
 
       - name: Verify project files
         run: |
