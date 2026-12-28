@@ -556,7 +556,7 @@ class _OCRHomePageState extends State<OCRHomePage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _SectionHeader(
+          _SectionHeader(
             icon: Icons.photo_library_rounded,
             label: _t('Select image', 'चित्र चुनें'),
           ),
@@ -598,7 +598,7 @@ class _OCRHomePageState extends State<OCRHomePage>
         children: [
           Row(
             children: [
-              const _SectionHeader(
+              _SectionHeader(
                 icon: Icons.tune_rounded,
                 label: _t('Confidence threshold', 'विश्वास सीमा'),
               ),
@@ -779,7 +779,7 @@ class _OCRHomePageState extends State<OCRHomePage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _SectionHeader(
+          _SectionHeader(
             icon: Icons.image_rounded,
             label: _t('Original image', 'मूल चित्र'),
           ),
@@ -807,7 +807,7 @@ class _OCRHomePageState extends State<OCRHomePage>
         children: [
           Row(
             children: [
-              const _SectionHeader(
+              _SectionHeader(
                 icon: Icons.find_in_page_rounded,
                 label: _t('Processed image', 'प्रोसेस किया गया चित्र'),
               ),
@@ -818,7 +818,7 @@ class _OCRHomePageState extends State<OCRHomePage>
                   color: const Color(0xFF6C63FF).withOpacity(0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
@@ -921,7 +921,7 @@ class _OCRHomePageState extends State<OCRHomePage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _SectionHeader(
+          _SectionHeader(
             icon: Icons.list_alt_rounded,
             label: _t('Recognized characters', 'पहचाने गए अक्षर'),
           ),
@@ -935,7 +935,7 @@ class _OCRHomePageState extends State<OCRHomePage>
             const SizedBox(height: 20),
             const Divider(color: Color(0xFF2A2A45)),
             const SizedBox(height: 12),
-            const _SectionHeader(
+            _SectionHeader(
               icon: Icons.bar_chart_rounded,
               label: _t('Statistics summary', 'आँकड़ों का सारांश'),
             ),
@@ -1087,7 +1087,7 @@ class _GlassCard extends StatelessWidget {
 class _SectionHeader extends StatelessWidget {
   final IconData icon;
   final String label;
-  const _SectionHeader({required this.icon, required this.label});
+  _SectionHeader({required this.icon, required this.label});
 
   @override
   Widget build(BuildContext context) {
