@@ -42,6 +42,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Official Flutter engine artifacts repository; avoids the unreliable China mirror.
+        maven { url = uri("https://storage.googleapis.com/download.flutter.io") }
     }
 }
 
