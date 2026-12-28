@@ -31,7 +31,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.50.4"
+          flutter-version: "3.41.9"
           channel: stable
           cache: true
 
@@ -45,7 +45,7 @@ jobs:
           chmod +x android/gradlew
           test -s android/gradlew
           test -s android/gradle/wrapper/gradle-wrapper.jar
-          echo "Restored wrapper launchers from Flutter 3.50.4 template; retained repository Gradle distribution URL."
+          echo "Restored wrapper launchers from Flutter 3.41.9 template; retained repository Gradle distribution URL."
 
       - name: Show versions
         run: |
