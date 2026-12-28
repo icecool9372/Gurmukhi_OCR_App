@@ -4,6 +4,12 @@ name: Build Gurmukhi OCR Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "android/settings.gradle.kts"
+      - ".github/workflows/build-android-apk.yml"
 
 permissions:
   contents: read
@@ -50,8 +56,20 @@ jobs:
       - name: Run tests
         run: flutter test
 
+      - name: Diagnose Google Maven access
+        run: |
+          set -euo pipefail
+          POM_URL="https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/8.11.1/gradle-8.11.1.pom"
+          JAR_URL="https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/8.11.1/gradle-8.11.1.jar"
+          echo "Checking official Google Maven POM..."
+          curl --fail --silent --show-error --location --retry 2 --connect-timeout 20 "$POM_URL" -o /tmp/agp-8.11.1.pom
+          test -s /tmp/agp-8.11.1.pom
+          head -n 8 /tmp/agp-8.11.1.pom
+          echo "Checking official Google Maven AGP JAR headers..."
+          curl --fail --silent --show-error --location --retry 2 --connect-timeout 20 --head "$JAR_URL"
+
       - name: Build Debug APK
-        run: flutter build apk --debug
+        run: flutter build apk --debug --stacktrace --info
 
       - name: Verify APK
         run: |
