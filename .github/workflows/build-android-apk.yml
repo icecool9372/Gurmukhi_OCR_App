@@ -8,6 +8,9 @@ on:
     paths:
       - "android/settings.gradle.kts"
       - "android/app/build.gradle.kts"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "lib/**"
       - ".github/workflows/build-android-apk.yml"
 
 permissions:
