@@ -558,7 +558,7 @@ class _OCRHomePageState extends State<OCRHomePage>
         children: [
           const _SectionHeader(
             icon: Icons.photo_library_rounded,
-            label: 'اختيار الصورة',
+            label: _t('Select image', 'चित्र चुनें'),
           ),
           const SizedBox(height: 16),
           Row(
@@ -566,7 +566,7 @@ class _OCRHomePageState extends State<OCRHomePage>
               Expanded(
                 child: _ActionButton(
                   icon: Icons.photo_library_rounded,
-                  label: 'المعرض',
+                  label: _t('Gallery', 'गैलरी'),
                   gradient: const LinearGradient(
                     colors: [Color(0xFF6C63FF), Color(0xFF5A52D5)],
                   ),
@@ -577,7 +577,7 @@ class _OCRHomePageState extends State<OCRHomePage>
               Expanded(
                 child: _ActionButton(
                   icon: Icons.camera_alt_rounded,
-                  label: 'الكاميرا',
+                  label: _t('Camera', 'कैमरा'),
                   gradient: const LinearGradient(
                     colors: [Color(0xFFFF6584), Color(0xFFD94F6A)],
                   ),
@@ -600,7 +600,7 @@ class _OCRHomePageState extends State<OCRHomePage>
             children: [
               const _SectionHeader(
                 icon: Icons.tune_rounded,
-                label: 'عتبة الثقة',
+                label: _t('Confidence threshold', 'विश्वास सीमा'),
               ),
               const Spacer(),
               Container(
@@ -651,7 +651,7 @@ class _OCRHomePageState extends State<OCRHomePage>
                 style: TextStyle(color: Color(0xFF9B9BB4), fontSize: 12),
               ),
               Text(
-                'أكثر كشفاً ← ← →  أكثر دقةً',
+                _t('More detections  ←  →  Higher precision', 'अधिक पहचान  ←  →  अधिक सटीकता'),
                 style: TextStyle(color: Color(0xFF9B9BB4), fontSize: 11),
               ),
               Text(
@@ -712,7 +712,7 @@ class _OCRHomePageState extends State<OCRHomePage>
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        'تشغيل التعرف على الحروف',
+                        _t('Recognize characters', 'अक्षरों की पहचान करें'),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -756,7 +756,7 @@ class _OCRHomePageState extends State<OCRHomePage>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _SectionTitle('معاينة الصور'),
+        _SectionTitle(_t('Image preview', 'चित्र पूर्वावलोकन')),
         const SizedBox(height: 12),
         if (_state.detections.isEmpty)
           _buildOriginalImageFull()
@@ -765,7 +765,7 @@ class _OCRHomePageState extends State<OCRHomePage>
             children: [
               _buildOriginalImageFull(),
               const SizedBox(height: 12),
-              const _SectionTitle('الصورة بعد المعالجة'),
+              _SectionTitle(_t('Processed image', 'प्रोसेस किया गया चित्र')),
               const SizedBox(height: 12),
               _buildAnnotatedImage(),
             ],
@@ -781,7 +781,7 @@ class _OCRHomePageState extends State<OCRHomePage>
         children: [
           const _SectionHeader(
             icon: Icons.image_rounded,
-            label: 'الصورة الأصلية',
+            label: _t('Original image', 'मूल चित्र'),
           ),
           const SizedBox(height: 12),
           ClipRRect(
@@ -809,7 +809,7 @@ class _OCRHomePageState extends State<OCRHomePage>
             children: [
               const _SectionHeader(
                 icon: Icons.find_in_page_rounded,
-                label: 'الصورة المُعالَجة',
+                label: _t('Processed image', 'प्रोसेस किया गया चित्र'),
               ),
               const Spacer(),
               Container(
@@ -828,7 +828,7 @@ class _OCRHomePageState extends State<OCRHomePage>
                     ),
                     SizedBox(width: 4),
                     Text(
-                      'كبّر وحرّك',
+                      _t('Pinch to zoom and pan', 'ज़ूम करने और खिसकाने के लिए पिंच करें'),
                       style: TextStyle(color: Color(0xFF9B9BB4), fontSize: 10),
                     ),
                   ],
@@ -881,7 +881,7 @@ class _OCRHomePageState extends State<OCRHomePage>
         Expanded(
           child: _StatCard(
             icon: Icons.numbers_rounded,
-            label: 'حروف مُكتشَفة',
+            label: _t('Characters detected', 'पहचाने गए अक्षर'),
             value: '$count',
             color: const Color(0xFF6C63FF),
           ),
@@ -890,7 +890,7 @@ class _OCRHomePageState extends State<OCRHomePage>
         Expanded(
           child: _StatCard(
             icon: Icons.percent_rounded,
-            label: 'متوسط الدقة',
+            label: _t('Average confidence', 'औसत विश्वास स्तर'),
             value: '${(avg * 100).toStringAsFixed(1)}%',
             color: const Color(0xFF2ECC71),
           ),
@@ -899,7 +899,7 @@ class _OCRHomePageState extends State<OCRHomePage>
         Expanded(
           child: _StatCard(
             icon: Icons.timer_rounded,
-            label: 'وقت المعالجة',
+            label: _t('Processing time', 'प्रोसेसिंग समय'),
             value: ms != null ? '${ms}ms' : '-',
             color: const Color(0xFFFF6584),
           ),
@@ -923,7 +923,7 @@ class _OCRHomePageState extends State<OCRHomePage>
         children: [
           const _SectionHeader(
             icon: Icons.list_alt_rounded,
-            label: 'الحروف المُتعرَّف عليها',
+            label: _t('Recognized characters', 'पहचाने गए अक्षर'),
           ),
           const SizedBox(height: 16),
           // All individual detections
@@ -937,7 +937,7 @@ class _OCRHomePageState extends State<OCRHomePage>
             const SizedBox(height: 12),
             const _SectionHeader(
               icon: Icons.bar_chart_rounded,
-              label: 'ملخص الإحصائيات',
+              label: _t('Statistics summary', 'आँकड़ों का सारांश'),
             ),
             const SizedBox(height: 12),
             Wrap(
