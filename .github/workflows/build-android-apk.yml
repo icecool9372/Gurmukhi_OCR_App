@@ -82,6 +82,9 @@ jobs:
           echo "Checking official Google Maven AGP JAR headers..."
           curl --fail --silent --show-error --location --retry 2 --connect-timeout 20 --head "$JAR_URL"
 
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+
       - name: Build Debug APK
         run: flutter build apk --debug --verbose
 
