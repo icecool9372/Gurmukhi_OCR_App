@@ -11,13 +11,12 @@ pluginManagement {
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
-        // مستودع فلاتر البديل للأدوات
-        maven { url = uri("https://storage.flutter-io.cn/download.flutter.io") }
-        maven { url = uri("https://maven.aliyun.com/repository/google") }
-        maven { url = uri("https://maven.aliyun.com/repository/public") }
+        // Resolve Android Gradle Plugin from Google's official Maven repository first.
         google()
         mavenCentral()
         gradlePluginPortal()
+        // Fallback mirror for Google artifacts; do not route AGP through Flutter's storage mirror.
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
     }
 
     // Resolve Android plugin IDs directly to the official Google Maven artifact.
