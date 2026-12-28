@@ -35,6 +35,18 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Restore missing Gradle wrapper scripts
+        run: |
+          set -euo pipefail
+          flutter create --platforms=android --project-name wrapper_seed /tmp/wrapper_seed
+          cp /tmp/wrapper_seed/android/gradlew android/gradlew
+          cp /tmp/wrapper_seed/android/gradlew.bat android/gradlew.bat
+          cp /tmp/wrapper_seed/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
+          chmod +x android/gradlew
+          test -s android/gradlew
+          test -s android/gradle/wrapper/gradle-wrapper.jar
+          echo "Restored wrapper launchers from Flutter 3.38.5 template; retained repository Gradle distribution URL."
+
       - name: Show versions
         run: |
           flutter --version
@@ -48,7 +60,9 @@ jobs:
           test -f pubspec.lock
           test -f assets/best.onnx
           test -f assets/gurmukhi_classes.txt
-          test -d android
+          test -f android/gradlew
+          test -f android/gradle/wrapper/gradle-wrapper.jar
+          test -f android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Install dependencies
         run: flutter pub get
