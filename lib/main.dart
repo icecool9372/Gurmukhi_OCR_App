@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   runApp(const GurmukhiOCRApp());
@@ -17,9 +18,6 @@ class GurmukhiOCRApp extends StatelessWidget {
     return MaterialApp(
       title: 'Gurmukhi OCR',
       debugShowCheckedModeBanner: false,
-      builder: (context, child) {
-        return Directionality(textDirection: TextDirection.rtl, child: child!);
-      },
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF6C63FF),
@@ -185,6 +183,22 @@ class _OCRHomePageState extends State<OCRHomePage>
   OCRState _state = const OCRState();
   double _confidenceThreshold = 0.30;
   int _currentNavIndex = 0;
+  bool _isHindi = false;
+
+  String _t(String english, String hindi) => _isHindi ? hindi : english;
+
+  Future<void> _loadLanguagePreference() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() => _isHindi = prefs.getString('app_language') == 'hi');
+  }
+
+  Future<void> _setLanguage(String code) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('app_language', code);
+    if (!mounted) return;
+    setState(() => _isHindi = code == 'hi');
+  }
 
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
@@ -209,6 +223,7 @@ class _OCRHomePageState extends State<OCRHomePage>
     _pulseAnimation = Tween<double>(begin: 0.85, end: 1.0).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
+    _loadLanguagePreference();
     _initModel();
   }
 
@@ -228,7 +243,7 @@ class _OCRHomePageState extends State<OCRHomePage>
         isLoading: false,
         errorMessage: ok
             ? null
-            : (_ocrService.lastError ?? 'فشل تحميل النموذج'),
+            : (_ocrService.lastError ?? _t('Model failed to load', 'मॉडल लोड नहीं हो सका')),
       );
     });
   }
@@ -253,7 +268,7 @@ class _OCRHomePageState extends State<OCRHomePage>
     } catch (e) {
       setState(
         () =>
-            _state = _state.copyWith(errorMessage: 'خطأ في اختيار الصورة: $e'),
+            _state = _state.copyWith(errorMessage: _t('Image selection error: $e', 'चित्र चुनने में त्रुटि: $e')),
       );
     }
   }
@@ -274,7 +289,7 @@ class _OCRHomePageState extends State<OCRHomePage>
           () => _state = _state.copyWith(
             isLoading: false,
             errorMessage:
-                'فشل تشغيل النموذج. تحقق من أن النموذج محمل بشكل صحيح.',
+                _t('Could not run the model. Check that the model is loaded correctly.', 'मॉडल नहीं चल सका। जाँचें कि मॉडल सही तरीके से लोड हुआ है।'),
           ),
         );
         return;
@@ -296,7 +311,7 @@ class _OCRHomePageState extends State<OCRHomePage>
       setState(
         () => _state = _state.copyWith(
           isLoading: false,
-          errorMessage: 'خطأ في الاستدلال: $e',
+          errorMessage: _t('Inference error: $e', 'पहचान प्रक्रिया में त्रुटि: $e'),
         ),
       );
     }
@@ -312,8 +327,8 @@ class _OCRHomePageState extends State<OCRHomePage>
         index: _currentNavIndex,
         children: [
           _buildMainPage(),
-          const _AboutLanguagePage(),
-          const _AboutDeveloperPage(),
+          _AboutLanguagePage(isHindi: _isHindi),
+          _AboutDeveloperPage(isHindi: _isHindi),
         ],
       ),
       bottomNavigationBar: Container(
@@ -328,11 +343,11 @@ class _OCRHomePageState extends State<OCRHomePage>
           onDestinationSelected: (i) => setState(() => _currentNavIndex = i),
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           height: 70,
-          destinations: const [
+          destinations: [
             NavigationDestination(
               icon: Icon(Icons.home_outlined, color: Color(0xFF9B9BB4)),
               selectedIcon: Icon(Icons.home_rounded, color: Color(0xFF6C63FF)),
-              label: 'الرئيسية',
+              label: _t('Home', 'मुखपृष्ठ'),
             ),
             NavigationDestination(
               icon: Icon(Icons.language_outlined, color: Color(0xFF9B9BB4)),
@@ -340,7 +355,7 @@ class _OCRHomePageState extends State<OCRHomePage>
                 Icons.language_rounded,
                 color: Color(0xFF6C63FF),
               ),
-              label: 'حول اللغة',
+              label: _t('Gurmukhi', 'गुरमुखी'),
             ),
             NavigationDestination(
               icon: Icon(
@@ -351,7 +366,7 @@ class _OCRHomePageState extends State<OCRHomePage>
                 Icons.person_rounded,
                 color: Color(0xFF6C63FF),
               ),
-              label: 'حول المطور',
+              label: _t('About', 'ऐप के बारे में'),
             ),
           ],
         ),
@@ -425,7 +440,7 @@ class _OCRHomePageState extends State<OCRHomePage>
               ),
             ),
             const SizedBox(width: 10),
-            const Column(
+            Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -438,7 +453,7 @@ class _OCRHomePageState extends State<OCRHomePage>
                   ),
                 ),
                 Text(
-                  'Character Recognition',
+                  _t('Character Recognition', 'अक्षर पहचान'),
                   style: TextStyle(fontSize: 11, color: Color(0xFF9B9BB4)),
                 ),
               ],
@@ -446,6 +461,17 @@ class _OCRHomePageState extends State<OCRHomePage>
           ],
         ),
       ),
+      actions: [
+        PopupMenuButton<String>(
+          tooltip: _t('Choose language', 'भाषा चुनें'),
+          icon: const Icon(Icons.translate_rounded, color: Colors.white),
+          onSelected: _setLanguage,
+          itemBuilder: (context) => [
+            PopupMenuItem(value: 'en', child: Text('English${_isHindi ? '' : ' ✓'}')),
+            PopupMenuItem(value: 'hi', child: Text('हिन्दी${_isHindi ? ' ✓' : ''}')),
+          ],
+        ),
+      ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1),
         child: Container(
@@ -503,10 +529,10 @@ class _OCRHomePageState extends State<OCRHomePage>
                 const SizedBox(width: 8),
                 Text(
                   loading
-                      ? 'جاري تحميل النموذج...'
+                      ? _t('Loading model...', 'मॉडल लोड हो रहा है...')
                       : ready
-                      ? '✓ النموذج جاهز للاستخدام'
-                      : '✗ فشل تحميل النموذج',
+                      ? _t('✓ Model ready', '✓ मॉडल तैयार है')
+                      : _t('✗ Model failed to load', '✗ मॉडल लोड नहीं हुआ'),
                   style: TextStyle(
                     fontSize: 13,
                     color: loading
