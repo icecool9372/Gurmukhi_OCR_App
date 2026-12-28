@@ -19,6 +19,16 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
+
+    // Resolve Android plugin IDs directly to the official Google Maven artifact.
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "com.android.application" ||
+                requested.id.id == "com.android.library") {
+                useModule("com.android.tools.build:gradle:${requested.version}")
+            }
+        }
+    }
 }
 
 plugins {
