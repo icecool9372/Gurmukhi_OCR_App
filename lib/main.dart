@@ -645,8 +645,8 @@ class _OCRHomePageState extends State<OCRHomePage>
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
-              Text(
+            children: [
+              const Text(
                 '5%',
                 style: TextStyle(color: Color(0xFF9B9BB4), fontSize: 12),
               ),
