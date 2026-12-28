@@ -1369,7 +1369,10 @@ class _LabelChip extends StatelessWidget {
 // ─── About Language Page ──────────────────────────────────────────────────────
 
 class _AboutLanguagePage extends StatelessWidget {
-  const _AboutLanguagePage();
+  final bool isHindi;
+  const _AboutLanguagePage({required this.isHindi});
+
+  String _t(String english, String hindi) => isHindi ? hindi : english;
 
   @override
   Widget build(BuildContext context) {
@@ -1403,12 +1406,12 @@ class _AboutLanguagePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                const Column(
+                Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'حول اللغة',
+                      _t('About Gurmukhi', 'गुरमुखी के बारे में'),
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -1445,21 +1448,28 @@ class _AboutLanguagePage extends StatelessWidget {
                 const SizedBox(height: 12),
                 _buildLanguageInfoCard(
                   icon: Icons.history_rounded,
-                  title: 'التاريخ',
-                  content:
-                      'خط Gurmukhi (ਗੁਰਮੁਖੀ) هو نظام كتابة أبجدي مقطعي يُستخدم لكتابة اللغة البنجابية التأريخية.\n تم تطويره في القرن السادس عشر الميلادي.',
+                  title: _t('History', 'इतिहास'),
+                  content: isHindi
+                      ? 'गुरमुखी (ਗੁਰਮੁਖੀ) पंजाबी भाषा लिखने के लिए उपयोग की जाने वाली लिपि है। इसका मानकीकरण 16वीं शताब्दी में हुआ।'
+                      : 'Gurmukhi (ਗੁਰਮੁਖੀ) is the script used to write Punjabi. It was standardized in the 16th century.',
                 ),
                 const SizedBox(height: 12),
                 _buildLanguageInfoCard(
                   icon: Icons.text_fields_rounded,
-                  title: 'خصائص الخط',
-                  content:
-                      '• يحتوي على 35 حرفاً أساسياً (ਅ ਆ ਇ ...)\n'
-                      '• يُكتب من اليسار إلى اليمين\n'
-                      '• يتميز بخط أفقي علوي يربط الحروف\n'
-                      '• يحتوي على حروف متحركة مستقلة وعلامات تشكيل\n'
-                      '• يستخدم نظام أرقام خاص به\n'
-                      '• ينتمي إلى عائلة الخطوط البراهمية',
+                  title: _t('Script features', 'लिपि की विशेषताएँ'),
+                  content: isHindi
+                      ? '• इसमें 35 मूल अक्षर हैं (ਅ ਆ ਇ ...)\n'
+                        '• इसे बाएँ से दाएँ लिखा जाता है\n'
+                        '• अक्षरों के ऊपर एक क्षैतिज रेखा होती है\n'
+                        '• इसमें स्वतंत्र स्वर और मात्रा चिह्न हैं\n'
+                        '• इसकी अपनी अंक प्रणाली है\n'
+                        '• यह ब्राह्मी लिपि परिवार से संबंधित है'
+                      : '• It has 35 basic letters (ਅ ਆ ਇ ...)\n'
+                        '• It is written from left to right\n'
+                        '• A horizontal line connects the tops of letters\n'
+                        '• It has independent vowels and vowel signs\n'
+                        '• It has its own numeral system\n'
+                        '• It belongs to the Brahmic script family',
                 ),
                 const SizedBox(height: 40),
               ],
@@ -1535,8 +1545,8 @@ class _AboutLanguagePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              const Text(
-                'حروف الأبجدية (35 حرفاً)',
+              Text(
+                _t('Gurmukhi alphabet (35 letters)', 'गुरमुखी वर्णमाला (35 अक्षर)'),
                 style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
@@ -1635,7 +1645,10 @@ class _AboutLanguagePage extends StatelessWidget {
 // ─── About Developer Page ─────────────────────────────────────────────────────
 
 class _AboutDeveloperPage extends StatelessWidget {
-  const _AboutDeveloperPage();
+  final bool isHindi;
+  const _AboutDeveloperPage({required this.isHindi});
+
+  String _t(String english, String hindi) => isHindi ? hindi : english;
 
   @override
   Widget build(BuildContext context) {
@@ -1669,12 +1682,12 @@ class _AboutDeveloperPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                const Column(
+                Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'حول المطور',
+                      _t('About the developer', 'डेवलपर के बारे में'),
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -1735,7 +1748,7 @@ class _AboutDeveloperPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'واثق المريسي',
+                  'Watheq Al-Murisi',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w800,
@@ -1744,33 +1757,32 @@ class _AboutDeveloperPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'Gurmukhi OCR - الإصدار 1.0.0',
+                  'Gurmukhi OCR - Version 1.0.0',
                   style: TextStyle(color: Color(0xFF9B9BB4), fontSize: 13),
                 ),
                 const SizedBox(height: 26),
                 _buildDevInfoCard(
                   icon: Icons.person_outline_rounded,
-                  title: 'المطور',
-                  content:
-                      'واثق المريسي\n\n'
-                      'تم تطوير هذا التطبيق كمشروع بحثي متقدم في مجال معالجة الصور والرؤية الحاسوبية والذكاء الاصطناعي للتعرف على خط Gurmukhi.',
+                  title: _t('Developer', 'डेवलपर'),
+                  content: isHindi
+                      ? 'Watheq Al-Murisi\n\nयह ऐप इमेज प्रोसेसिंग, कंप्यूटर विज़न और आर्टिफिशियल इंटेलिजेंस के माध्यम से गुरमुखी लिपि की पहचान पर एक उन्नत शोध परियोजना के रूप में विकसित किया गया है।'
+                      : 'Watheq Al-Murisi\n\nThis app was developed as an advanced research project in image processing, computer vision, and artificial intelligence for Gurmukhi script recognition.',
                 ),
                 const SizedBox(height: 12),
                 _buildDevInfoCard(
                   icon: Icons.info_outline_rounded,
-                  title: 'حول التطبيق',
-                  content:
-                      'تطبيق للتعرف على حروف خط Gurmukhi (البنجابية) باستخدام الذكاء الاصطناعي.\n\n'
-                      'يعتمد التطبيق على نموذج YOLO مُدرَّب خصيصاً للكشف عن الحروف وتصنيفها بدقة عالية باستخدام محرك ONNX Runtime.',
+                  title: _t('About the app', 'ऐप के बारे में'),
+                  content: isHindi
+                      ? 'कृत्रिम बुद्धिमत्ता की मदद से गुरमुखी (पंजाबी) अक्षरों को पहचानने वाला ऐप।\n\nयह ऐप ONNX Runtime इंजन के साथ अक्षरों का पता लगाने और वर्गीकृत करने के लिए विशेष रूप से प्रशिक्षित YOLO मॉडल का उपयोग करता है।'
+                      : 'An app that recognizes Gurmukhi (Punjabi) characters using artificial intelligence.\n\nIt uses a YOLO model specially trained to detect and classify characters with the ONNX Runtime engine.',
                 ),
                 const SizedBox(height: 12),
                 _buildDevInfoCard(
                   icon: Icons.build_circle_outlined,
-                  title: 'التقنيات المستخدمة',
-                  content:
-                      '• Flutter - إطار تطوير التطبيقات\n'
-                      '• ONNX Runtime - محرك الذكاء الاصطناعي\n'
-                      '• YOLOv8 - نموذج الكشف عن الكائنات\n',
+                  title: _t('Technologies used', 'उपयोग की गई तकनीकें'),
+                  content: '• Flutter - ${_t('App development framework', 'ऐप डेवलपमेंट फ्रेमवर्क')}\n'
+                      '• ONNX Runtime - ${_t('AI inference engine', 'AI इंफ़रेंस इंजन')}\n'
+                      '• YOLOv8 - ${_t('Object detection model', 'ऑब्जेक्ट डिटेक्शन मॉडल')}\n',
                 ),
                 const SizedBox(height: 40),
               ],
